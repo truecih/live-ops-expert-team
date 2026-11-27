@@ -47,14 +47,55 @@ plugin_manager install_bundle  <本目录绝对路径>
 
 ## 16 人专家团（preset）
 
-主理人 `live-team-lead` + 15 位成员，分四组：
+主理人 + 15 位成员，分四组；每人既是独立人格 preset，也可由 `expert_delegate` 调度为子智能体。完整花名册见 `data/references/09-team-roster.md`。
 
-- **策划内容**：planner / script / pitch
-- **人货场**：host / stage / goods / scene
-- **流量**：traffic / ads / private / data
-- **支撑**：convert / device / compliance / supply
+### 总控
 
-每个角色以 `@deepseek-ai/dsh-persona` prefix 注册为独立 preset；人格正文原创撰写，在 `presets/roles/*.txt`。`expert_delegate` 会把对应人格注入子智能体 prompt，并以调用者 agent 作为 parent 启动（provider: spawn，delivery: parent）。即使宿主未启用 preset，`expert_roster` 仍可读取人格供模型自行扮演。
+| preset id | 角色 | 核心职责 |
+| --- | --- | --- |
+| `live-team-lead` | 直播运营总控（主理人） | 接收任务、问三个数、分发信息、汇总产出、把质量门 |
+
+### A 组 · 策划与内容（3 人）
+
+| preset id | 角色 | 核心职责 |
+| --- | --- | --- |
+| `live-planner` | 大场策划师 | 定目标、节奏、节点、预算，出《场次方案》 |
+| `live-script` | 脚本编导 | 把方案写成分钟级流程脚本，每 5 分钟一循环 |
+| `live-pitch` | 话术教练 | 产五类话术并做合规改写 |
+
+### B 组 · 人货场（4 人）
+
+| preset id | 角色 | 核心职责 |
+| --- | --- | --- |
+| `live-host` | 主播教练 | 训练状态、表达、控场与救场 |
+| `live-stage` | 场控导演 | 设计现场执行、中控配合、暗号系统 |
+| `live-goods` | 货盘操盘手 | 搭货盘、算含退货毛利、控库存与赠品 |
+| `live-scene` | 场景美术师 | 布景、灯光、机位、贴片与陈列 |
+
+### C 组 · 流量（4 人）
+
+| preset id | 角色 | 核心职责 |
+| --- | --- | --- |
+| `live-traffic` | 短视频引流手 | 预热视频、切片、预约导流 |
+| `live-ads` | 投流优化师 | 预算、定向、出价、止损、ROI 判读 |
+| `live-private` | 私域承接官 | 粉丝团、社群、复购、召回 |
+| `live-data` | 数据复盘师 | 实时盯盘 + 场次复盘，定位到分钟与环节 |
+
+### D 组 · 支撑（4 人）
+
+| preset id | 角色 | 核心职责 |
+| --- | --- | --- |
+| `live-convert` | 转化诊断师 | 定位漏斗断点，给具体改法 |
+| `live-device` | 设备工程师 | 设备清单、网络备份、联调、故障恢复 |
+| `live-compliance` | 合规风控官 | 话术 / 资质 / 价格 / AI 标识终检，一票否决 |
+| `live-supply` | 供应链经理 | 库存深度、发货时效、售后、退货控制 |
+
+### 协作方式
+
+- **11 步 SOP 串起全员**：立项 → 策划 → 货盘+供应 → 脚本+话术 → 人场 → 场控 → 引流+投流 → 合规终检 → 开播盯盘 → 复盘 → 私域承接；前一步质量门没过不进下一步。
+- **4 条调用链**处理常见异常：转化异常、掉人急救、投流止损、合规否决。
+- **纪律**：信息经主理人中转、成员不直连；不越权代写；合规一票否决；不承诺结果。
+- **技术实现**：每个角色以 `@deepseek-ai/dsh-persona` prefix 注册为独立 preset，人格正文在 `presets/roles/*.txt`。`expert_delegate` 会把对应人格注入子智能体 prompt，并以调用者 agent 作为 parent 启动（provider: spawn，delivery: parent）。即使宿主未启用 preset，`expert_roster` 仍可读取人格供模型自行扮演。
 
 ## 目录结构
 
