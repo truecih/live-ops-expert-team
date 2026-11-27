@@ -1,7 +1,7 @@
 {
   "name": "live-ops-expert-team",
-  "version": "1.0.0",
-  "description": "直播运营专家团：知识工具 + 脚本工具 + 联网能力 + 16 人角色编组，一个 DSH 宿主插件。",
+  "version": "1.1.0",
+  "description": "直播运营专家团：知识工具 + 脚本工具 + 联网能力 + 17 人角色编组 + 复盘交付标准，一个 DSH 宿主插件。",
   "type": "module",
   "license": "MIT",
   "keywords": [

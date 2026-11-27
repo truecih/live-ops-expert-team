@@ -1,8 +1,8 @@
 # live-ops-expert-team
 
-一个面向直播电商运营的 DeepSeek Harness（DSH）宿主插件，把「直播运营专家团」的方法论与工具能力完整搬进 DSH：七层漏斗诊断、指标健康区间、15 类角色手册、11 步 SOP、10 套输出模板、10 篇深度参考，外加脚本体检、联网核实、热榜选题与 16 人专家团的子智能体调度。
+一个面向直播电商 + 短视频精细化运营的 DeepSeek Harness（DSH）宿主插件，把「直播运营专家团」与「短视频运营与单视频情报分析」的能力合并为一份全功能超集：七层漏斗诊断、指标健康区间、15 类角色手册、11 步 SOP、14 套输出模板、12 篇深度参考、3451 抖音运营方法论，外加脚本综合体检（黄金六秒 + 8 类钩子 + 2113544 + 违禁词 + 评分）、单视频公开数据抓取与结构性比率诊断、逐字稿采集指引、六维评分卡、联网核实、热榜选题与 17 人专家团的子智能体调度。
 
-所有方法论与工具均为原创实现，遵循合规一票否决与不承诺结果原则。
+所有方法论与工具均为原创实现，遵循合规一票否决、数据不造假与不承诺结果原则。
 
 ## 设计动机
 
@@ -21,7 +21,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 
 安装后在插件列表启用 **直播运营专家团 / live-ops-expert-team**。
 
-## 工具一览（15 个）
+## 工具一览（21 个）
 
 | 工具 | 用途 | 关键参数 |
 | --- | --- | --- |
@@ -30,24 +30,31 @@ plugin_manager install_bundle  <本目录绝对路径>
 | `expert_foundation` | 七层漏斗与 6 个核心指标归因 | — |
 | `expert_roles` | 15 类角色手册（按组切片） | `category`: planning/stage/traffic/support |
 | `expert_sop` | 11 步标准作业流程（按步切片） | `step`: 1–11 |
-| `expert_templates` | 10 套输出模板（按别名切片） | `name`: task/plan/goods/script/pitch/control/ads/compliance/review/private |
+| `expert_templates` | 14 套输出模板（直播10+短视频4，按别名切片） | `name`: task/…/private/teardown/copy/topics/reviewvideo |
 | `expert_verify` | 10 道验收题与补强对照 | — |
-| `expert_reference` | 10 篇深度参考（按需读一篇） | `id`: 01–10 |
-| `expert_roster` | 16 人花名册；给 id 读该角色人格 | `id`（可选） |
-| `expert_script_doctor` | 脚本时长/钩子/违禁词/CTA 体检评分 | `script`, `target_minutes` |
+| `expert_review_standard` | 复盘交付标准：五阶段12节HTML模板+达标表+官方考核指标+checklist（复盘任务必加载） | — |
+| `expert_reference` | 12 篇深度参考（直播01-10+视频11-12） | `id`: 01–12 |
+| `expert_roster` | 17 人花名册；给 id 读该角色人格 | `id`（可选） |
+| `expert_douyin_core` | 3451 / 人群资产 / 流量结构 / ROI / 黄金标准方法论 | — |
+| `expert_video_workflow` | 单视频情报六件套与 5 步工作流 | — |
+| `expert_script_doctor` | 脚本综合体检：六秒+8钩子+2113544七段+违禁词+长句+CTA+时长+评分 | `script`, `target_minutes` |
+| `expert_video_data` | 抓公开视频数据→结构性比率诊断（不编造播放量） | `input` |
+| `expert_transcript` | 解析直链并给逐字稿采集指引（不编造文本） | `input` |
+| `expert_scorecard` | 视频六维评分卡（流量/吸引/互动/健康/文案/传播） | 六维分值 |
 | `expert_selfcheck` | 插件自身结构完整性自检 | — |
-| `expert_research` | 联网检索（带核实日期） | `query`, `maxResults`, `timeRange`, `engine` |
+| `expert_research` | 联网检索（带核实日期） | `query`, `max_results`, `time_range` |
 | `expert_fetch` | 抓取网页正文（截断 12000 字） | `url` |
-| `expert_trend` | 多平台热榜 → 5 张选题卡 | `topic`, `queries` |
-| `expert_delegate` | 调度角色子智能体（主理人 → 成员） | `role`, `task`, `name`（可选） |
+| `expert_trend` | 热榜检索 → 5 张选题卡 | `topic` |
+| `expert_delegate` | 调度 17 人专家团子智能体（主理人 → 成员） | `role`, `task`, `name`（可选） |
 
-## 参考文档（10 篇，`data/references/`）
+## 参考文档（12 篇，`data/references/`）
 
-01 漏斗与指标 · 02 货盘与排品 · 03 脚本与话术 · 04 引流与投流 · 05 合规终检 · 06 场控与设备 · 07 私域 · 08 模板索引 · 09 团队花名册与 SOP · 10 联网检索与反幻觉
+直播：01 漏斗与指标 · 02 货盘与排品 · 03 脚本与话术 · 04 引流与投流 · 05 合规终检 · 06 场控与设备 · 07 私域 · 08 模板索引 · 09 团队花名册与 SOP · 10 联网检索与反幻觉
+短视频：11 视频数据口径与诊断标准 · 12 爆款视频对标拆解与仿写框架
 
-## 16 人专家团（preset）
+## 17 人专家团（preset）
 
-主理人 + 15 位成员，分四组；每人既是独立人格 preset，也可由 `expert_delegate` 调度为子智能体。完整花名册见 `data/references/09-team-roster.md`。
+主理人 + 15 位直播成员 + 1 位短视频运营专家，分四组；每人既是独立人格 preset，也可由 `expert_delegate` 调度为子智能体。完整花名册见 `data/references/09-team-roster.md`。短视频运营专家 `live-douyin-expert` 负责 3451 / 人群资产 / 流量结构 / ROI 生死线 / 视频情报交叉诊断。
 
 ### 总控
 
@@ -80,6 +87,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 | `live-ads` | 投流优化师 | 预算、定向、出价、止损、ROI 判读 |
 | `live-private` | 私域承接官 | 粉丝团、社群、复购、召回 |
 | `live-data` | 数据复盘师 | 实时盯盘 + 场次复盘，定位到分钟与环节 |
+| `live-douyin-expert` | 短视频运营专家 | 3451 / 人群资产 / M1-M3 流量 / ROI 生死线 / 视频情报交叉诊断 |
 
 ### D 组 · 支撑（4 人）
 
@@ -101,16 +109,18 @@ plugin_manager install_bundle  <本目录绝对路径>
 
 ```
 live-ops-expert-team/
-├── index.js              # 15 个工具 + 16 preset 注册 + 常驻纪律
+├── index.js              # 21 个工具 + 17 preset 注册 + 常驻纪律 + 复盘强制模板
 ├── package.json
 ├── cordis.patch.yml      # bundle patch：登记插件 id
 ├── icon.svg
 ├── locale/{zh,en}.json   # 插件面板元信息
-├── data/                 # 基础方法论 6 篇
+├── data/                 # 基础方法论 8 篇
 │   ├── core.md 01-foundation.md 02-roles.md 03-sop.md 04-templates.md 06-verification.md
-│   ├── references/       # 10 篇深度参考
-│   └── templates_extra/  # 4 套附加模板（场控/复盘/排品/脚本）
-└── presets/roles/        # 16 份角色人格正文
+│   ├── douyin-method.md  # 3451 抖音运营方法论（15 章）
+│   ├── video-workflow.md # 单视频情报工作流
+│   ├── references/       # 12 篇深度参考（直播10+短视频2）
+│   └── templates_extra/  # 8 套附加模板（直播4+短视频4）
+└── presets/roles/        # 17 份角色人格正文（含 live-douyin-expert）
 ```
 
 ## 已知边界
