@@ -65,6 +65,7 @@ const INDEX_TEXT = `# 直播运营专家团 · 全能力超集
 | \`expert_sop\` | 11 步 SOP、质量门、异常分支 | 规划流程、检查跳步 |
 | \`expert_templates\` | 14 套可填写模板（直播10 + 短视频4） | 要输出方案/表格/脚本/复盘 |
 | \`expert_review_standard\` | 复盘交付标准（五阶段12节HTML模板+达标表+checklist） | 任何直播数据复盘任务，必须先加载 |
+| \`expert_review_template\` | 复盘 HTML 可套用样板（标准模板的完整 HTML 骨架，含必收两指标与套用说明） | 生成新一场复盘时，复制此样板逐节替换为实际数据 |
 | \`expert_verify\` | 10 道验收题 | 自检产出质量 |
 | \`expert_reference\` | 12 篇深度参考（直播01-10 + 视频11-12） | 需要某主题完整方法论 |
 | \`expert_roster\` | 17 人专家团花名册与人格（含抖音运营专家） | 组队、按角色分工 |
@@ -622,6 +623,14 @@ export function apply(ctx) {
   })
 
   register({
+    name: 'expert_review_template',
+    description: '加载直播复盘 HTML 可套用样板：一份五阶段递进12节、目录版配色骨架的完整 HTML 模板（文件头含套用说明与必收两指标提示）。生成新一场复盘时，先加载本样板，复制为 复盘_YYYYMMDD_完整直播复盘.html，再逐节把示例数据替换为本场数据。应与 expert_review_standard 配合使用。',
+    parameters: {},
+    output: TEXT_OUTPUT,
+    async execute() { return load('review-sample.html') },
+  })
+
+  register({
     name: 'expert_reference',
     description: '加载 12 篇深度参考之一。直播：01漏斗指标/02货盘毛利/03脚本话术/04引流投流/05合规/06场控设备/07私域/08模板索引/09专家团SOP/10联网检索反幻觉；短视频：11视频数据口径/12爆款对标拆解。传编号或留空看清单。',
     parameters: {
@@ -812,6 +821,7 @@ export function apply(ctx) {
       const must = [
         'data/core.md', 'data/01-foundation.md', 'data/02-roles.md', 'data/03-sop.md',
         'data/04-templates.md', 'data/06-verification.md', 'data/douyin-method.md', 'data/video-workflow.md',
+        'data/review-standard.md', 'data/review-sample.html',
         'package.json', 'index.js', 'cordis.patch.yml',
       ]
       const rows = must.map((f) => {
