@@ -1,6 +1,6 @@
 # 直播运营专家团 · live-ops-expert-team
 
-一个面向 **直播电商 + 短视频精细化运营** 的 DeepSeek Harness（DSH）宿主插件（v1.2.0），把「直播运营专家团」「短视频精细化运营（3451）」「单视频情报分析」与「标准化直播复盘交付」合并为一份全功能超集。
+一个面向 **直播电商 + 短视频精细化运营** 的 DeepSeek Harness（DSH）宿主插件（v1.2.1），把「直播运营专家团」「短视频精细化运营（3451）」「单视频情报分析」与「标准化直播复盘交付」合并为一份全功能超集。
 
 所有方法论与工具均为原创实现，遵循**合规一票否决、数据不造假、不承诺结果**三条铁律。
 
@@ -38,7 +38,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 | `expert_douyin_core` | 3451 / 人群资产 / 流量结构 / ROI 生死线等十五章方法论 | — |
 | `expert_video_workflow` | 单视频情报六件套与 5 步工作流 | — |
 
-### 二、直播复盘交付（v1.2.0 核心能力）
+### 二、直播复盘交付（v1.2.1 核心能力）
 | 工具 | 用途 | 何时调用 |
 | --- | --- | --- |
 | `expert_review_standard` | 复盘交付标准：五阶段递进 12 节 HTML 骨架 + 第 02 节达标对照表 + 官方考核指标 + **必收两指标** + 短视频引流条件化模块 + checklist | **任何直播数据复盘任务，必须先加载** |
@@ -79,7 +79,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 - **短视频扩展 4 套**（`data/templates_extra/`：teardown 视频拆解 / copy 仿写脚本 / topics 选题卡 / reviewvideo 运营复盘）
 - 磁盘 `data/templates_extra/` 另存 4 份直播执行表（场控表/复盘表/排品表/直播脚本），供人工查阅。
 
-## 复盘交付体系（v1.2.0，最值得用的一套）
+## 复盘交付体系（v1.2.1，最值得用的一套）
 
 一场直播复盘不再是「从零拼一份 HTML」，而是**先加载标准、再套样板、只换数据**：
 
@@ -144,7 +144,7 @@ plugin_manager install_bundle  <本目录绝对路径>
 ```
 live-ops-expert-team/
 ├── index.js              # 22 个工具 + 17 preset 注册 + 常驻纪律
-├── package.json          # v1.2.0
+├── package.json          # v1.2.1
 ├── cordis.patch.yml      # bundle patch：登记插件 id
 ├── icon.svg
 ├── locale/{zh,en}.json   # 插件面板元信息
